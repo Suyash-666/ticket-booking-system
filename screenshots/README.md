@@ -10,4 +10,4 @@ The repository contains four genuine frontend browser captures and one genuine S
 | `screencapture-localhost-5173-2026-12-12-19_16_15.png` | Admin event management |
 | `api-docs.png` | Swagger API documentation |
 
-The customer bookings list and cancelled-booking state are not pictured yet. The sign-in capture contains a visible email address and a masked password; replace it with a clean capture before public submission if that address should not be shared.
+The customer bookings list and cancelled-booking state are not pictured yet. The event-booking image is a full-page capture with the fixed dialog repeated at multiple scroll positions; recapture it as a single viewport for a cleaner presentation. The sign-in capture contains a visible email address and a masked password; replace it before public sharing if that address should not be exposed.
