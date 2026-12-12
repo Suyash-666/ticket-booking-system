@@ -1,0 +1,17 @@
+node_modules/
+dist/
+coverage/
+.env
+.env.*
+!.env.example
+.DS_Store
+*.log
+*.tsbuildinfo
+.vite/
+.nyc_output/
+*.pid
+*.sqlite
+*.sqlite3
+*.db
+*.dump
+*.backup
