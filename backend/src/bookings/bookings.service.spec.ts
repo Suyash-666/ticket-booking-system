@@ -43,4 +43,18 @@ describe('BookingsService', () => {
     expect(tx.booking.updateMany).not.toHaveBeenCalled();
     expect(tx.event.update).not.toHaveBeenCalled();
   });
+  it('treats a concurrent cancellation that lost the status update as an idempotent success', async () => {
+    const confirmedBooking = { id: 'booking-1', userId: 'user-1', eventId: 'event-1', tickets: 2, status: 'CONFIRMED', event: { startsAt: new Date(Date.now() + 86400000) } };
+    const tx: any = {
+      booking: {
+        findUnique: jest.fn().mockResolvedValueOnce(confirmedBooking).mockResolvedValueOnce({ status: 'CANCELLED' }),
+        updateMany: jest.fn().mockResolvedValue({ count: 0 }),
+      },
+      event: { update: jest.fn() },
+    };
+    prisma.$transaction.mockImplementation(async (callback: any) => callback(tx));
+    await expect(service.cancel('user-1', 'booking-1')).resolves.toEqual({ message: 'Booking already cancelled', bookingId: 'booking-1' });
+    expect(tx.booking.findUnique).toHaveBeenCalledTimes(2);
+    expect(tx.event.update).not.toHaveBeenCalled();
+  });
 });
