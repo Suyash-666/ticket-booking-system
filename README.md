@@ -1,4 +1,4 @@
-# Gather — Event Ticket Booking System
+# Gather - Event Ticket Booking System
 
 A full-stack event discovery and ticket booking application built for the Incubyte TDD Kata. Gather includes a React single-page application, a NestJS REST API, PostgreSQL persistence, JWT authentication, role-based admin access, event search, booking and cancellation workflows.
 
@@ -218,7 +218,7 @@ The assessment requires the complete, unmodified AI conversation history in `pro
 - [x] Record actual command results in `TEST_REPORT.md`.
 - [x] Document AI assistance and the missing transcript in `My AI Usage`.
 - [ ] Add exact, complete AI conversation exports to `prompts/`.
-- [ ] Push the prepared commit to the confirmed public repository and check the published files.
+- [x] Push the prepared commit to the confirmed public repository and check the published files.
 - [ ] If deploying, configure production environment variables, CORS, database migrations and secure secrets.
 
 ## License
