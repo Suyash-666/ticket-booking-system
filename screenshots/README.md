@@ -1,12 +1,13 @@
-# Screenshot checklist
+# Screenshot inventory
 
-`api-docs.png` is the existing genuine Swagger capture. Capture the remaining images from the running application using the browser, without editing or recreating the UI:
+The repository contains four genuine frontend browser captures and one genuine Swagger API capture. They were preserved as captured; no UI images were generated or altered.
 
-- `events.png` — main events page.
-- `customer-registration.png` or `customer-login.png` — registration or login screen.
-- `event-booking.png` — event details with the booking flow visible.
-- `customer-bookings.png` — customer bookings list.
-- `cancelled-booking.png` — booking with its cancelled status visible.
-- `admin-event-management.png` — admin event list or event creation form.
+| File | Screen shown |
+|---|---|
+| `screencapture-localhost-5173-2026-12-12-19_13_07.png` | Events discovery page |
+| `screencapture-localhost-5173-2026-12-12-19_13_58.png` | Customer sign-in page |
+| `screencapture-localhost-5173-2026-12-12-19_14_38.png` | Event booking dialog |
+| `screencapture-localhost-5173-2026-12-12-19_16_15.png` | Admin event management |
+| `api-docs.png` | Swagger API documentation |
 
-Use seeded or disposable local test data. Do not include access tokens, passwords, or personal information in captures.
+The customer bookings list and cancelled-booking state are not pictured yet. The sign-in capture contains a visible email address and a masked password; replace it with a clean capture before public submission if that address should not be shared.

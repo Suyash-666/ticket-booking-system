@@ -2,7 +2,7 @@
 
 A full-stack event discovery and ticket booking application built for the Incubyte TDD Kata. Gather includes a React single-page application, a NestJS REST API, PostgreSQL persistence, JWT authentication, role-based admin access, event search, booking and cancellation workflows.
 
-> **Assessment integrity note:** Automated tests and a current test report are included, but historical Red-Green-Refactor commits and a complete AI chat export are not. Do not present the existing Git history as TDD evidence.
+> **Assessment integrity note:** The earlier project history did not show test-first development. This completion pass adds one genuine Red-Green-Refactor sequence, documented with its commits in [TEST_REPORT.md](TEST_REPORT.md). The full unedited AI chat export is still missing; do not present this README or the architecture advice PDF as a transcript.
 
 ## Features
 
@@ -51,7 +51,7 @@ A full-stack event discovery and ticket booking application built for the Incuby
 
 ### 1. Start PostgreSQL
 
-From the repository root:
+From the repository root, first create a local `.env` containing `POSTGRES_PASSWORD` if one does not already exist. Use a local password value and keep this file untracked. Then start PostgreSQL:
 
 ```bash
 docker compose up -d postgres
@@ -158,7 +158,7 @@ screenshots/          Genuine application screenshots
 - PostgreSQL constraints and conditional updates enforce uniqueness and seat availability under concurrent booking requests. Booking and cancellation pair inventory changes with booking writes inside Prisma transactions.
 - JWT bearer tokens are returned by the API and kept by the SPA for authenticated requests. There is no refresh-token flow or server-side session revocation.
 - Cancellation is allowed until the event start time. No configurable hours-before-event deadline or payment/refund integration is implemented.
-- Automated coverage includes the core booking path, ownership checks, and repeated cancellation. Dedicated automated tests for simultaneous booking contention and all search filters are not present yet.
+- Automated coverage includes the core booking path, ownership checks, repeated cancellation, and a cancellation race that loses the conditional status update. Dedicated automated tests for simultaneous seat contention and all search filters are not present yet.
 - The repository has no deployment configuration. Local example credentials and development CORS settings must be replaced for production.
 
 ## Tests
@@ -191,7 +191,7 @@ See [`TEST_REPORT.md`](TEST_REPORT.md) for commands run in this workspace, resul
 
 ## Screenshots
 
-The screenshot below is a genuine capture of the Swagger API documentation. Frontend tests and builds now pass, but frontend UI screenshots are not available in this workspace. See [`screenshots/README.md`](screenshots/README.md) for the manual capture checklist.
+The screenshot below is a genuine capture of the Swagger API documentation. Four genuine frontend screenshots are also present: events discovery, customer sign-in, event booking, and admin event management. The customer bookings list and cancelled-booking state are not pictured. See [`screenshots/README.md`](screenshots/README.md) for the inventory.
 
 ![Running Event Ticket Booking API documentation](screenshots/api-docs.png)
 
@@ -199,22 +199,22 @@ PostgreSQL remains the application's persistence layer. The PostgreSQL integrati
 
 ## My AI Usage
 
-AI tool used: **ChatGPT (OpenAI)**. In this completion session it inspected project files, ran tests and builds, reviewed assessment requirements, and updated submission documentation. Earlier repository contents and their authorship were not independently verified. The owner reports personally performing the browser workflow checks in [TEST_REPORT.md](TEST_REPORT.md). AI suggestions should be reviewed against the code and tested. The complete unedited conversation export is not available in this workspace; see [prompts/README.md](prompts/README.md).
+AI tool used: **ChatGPT (OpenAI)**. In this completion session it reviewed the booking logic, added and ran the concurrent-cancellation regression through Red-Green-Refactor, and updated the verification and submission documentation. Earlier repository contents and their authorship were not independently verified. The owner reports personally performing the browser workflow checks in [TEST_REPORT.md](TEST_REPORT.md). AI suggestions should be reviewed against the code and tested. The complete unedited conversation export is not available in this workspace; see [prompts/README.md](prompts/README.md).
 
 Review this account of AI assistance and update it if other AI tools or sessions were used. Be prepared to explain the booking transaction, authorization, validation, and tests.
 
-The assessment requires the complete, unmodified AI conversation history in `prompts/`. See [`prompts/README.md`](prompts/README.md). Add the exact export(s); do not submit a summary in their place.
+The assessment requires the complete, unmodified AI conversation history in `prompts/`. `Ticket_System_Architecture_Advice.pdf` is present there, but it is architecture advice and does not contain this conversation's transcript. See [`prompts/README.md`](prompts/README.md) for the remaining transcript requirement.
 
 ## Assessment completion checklist
 
 - [x] Run backend and frontend unit tests and production builds (see `TEST_REPORT.md`).
 - [x] Run the PostgreSQL-backed integration flow and validate the Prisma schema (see `TEST_REPORT.md`).
 - [ ] Extend automated coverage for concurrent booking contention, past-event booking, insufficient seats, and cancellation after event start.
-- [ ] Demonstrate genuine Red-Green-Refactor progression in Git commits; no historical TDD sequence is present.
+- [x] Demonstrate a genuine Red-Green-Refactor cycle in the completion commits (details and SHAs in `TEST_REPORT.md`).
 - [ ] Review every file and understand the code you submit.
 - [x] Verify authorization and booking edge cases against the isolated PostgreSQL test instance (see `TEST_REPORT.md`).
 - [ ] Replace example admin credentials and rotate JWT secret.
-- [ ] Capture the remaining frontend screenshots listed in `screenshots/README.md`.
+- [ ] Capture screenshots of the customer bookings list and cancelled-booking state.
 - [x] Record actual command results in `TEST_REPORT.md`.
 - [x] Document AI assistance and the missing transcript in `My AI Usage`.
 - [ ] Add exact, complete AI conversation exports to `prompts/`.
