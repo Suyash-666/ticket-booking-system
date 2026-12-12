@@ -30,16 +30,20 @@ export class BookingsService {
       const booking = await tx.booking.findUnique({ where: { id: bookingId }, include: { event: true } });
       if (!booking) throw new NotFoundException('Booking not found');
       if (booking.userId !== userId) throw new ForbiddenException('You can only cancel your own bookings');
-      if (booking.status === BookingStatus.CANCELLED) return { message: 'Booking already cancelled', bookingId };
+      if (booking.status === BookingStatus.CANCELLED) return this.alreadyCancelled(bookingId);
       if (booking.event.startsAt <= new Date()) throw new BadRequestException('Bookings cannot be cancelled after the event has started');
       const changed = await tx.booking.updateMany({ where: { id: bookingId, userId, status: BookingStatus.CONFIRMED }, data: { status: BookingStatus.CANCELLED, cancelledAt: new Date() } });
       if (changed.count !== 1) {
         const current = await tx.booking.findUnique({ where: { id: bookingId }, select: { status: true } });
-        if (current?.status === BookingStatus.CANCELLED) return { message: 'Booking already cancelled', bookingId };
+        if (current?.status === BookingStatus.CANCELLED) return this.alreadyCancelled(bookingId);
         throw new BadRequestException('This booking has already been cancelled');
       }
       await tx.event.update({ where: { id: booking.eventId }, data: { availableSeats: { increment: booking.tickets } } });
       return { message: 'Booking cancelled and seats restored', bookingId };
     });
+  }
+
+  private alreadyCancelled(bookingId: string) {
+    return { message: 'Booking already cancelled', bookingId };
   }
 }
